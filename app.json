@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "Glassnik",
+    "slug": "glassnik-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0A0A"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.glassnik.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Glassnik uses your location to show nearby Eye-POV experiences.",
+        "NSCameraUsageDescription": "Glassnik needs camera access to record Eye-POV videos.",
+        "NSMicrophoneUsageDescription": "Glassnik needs microphone access to record audio.",
+        "NSPhotoLibraryUsageDescription": "Glassnik needs photo library access to upload videos."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0A0A0A"
+      },
+      "package": "com.glassnik.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "RECORD_AUDIO",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-location",
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow Glassnik to access your microphone."
+        }
+      ],
+      "expo-asset"
+    ],
+    "scheme": "glassnik",
+    "extra": {
+      "router": {
+        "origin": false
+      }
+    }
+  }
+}
