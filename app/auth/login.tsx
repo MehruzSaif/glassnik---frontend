@@ -10,9 +10,9 @@ import {
   Alert,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Colors, Typography, BorderRadius, Spacing } from '../../theme';
-import { Button, Input, Divider } from '../../components/ui';
-import { useAuthStore } from '../../store/authStore';
+import { Colors, Typography, BorderRadius, Spacing } from '../../src/theme';
+import { Button, Input, Divider } from '../../src/components/ui';
+import { useAuthStore } from '../../src/store/authStore';
 
 export default function LoginScreen() {
   const router = useRouter();

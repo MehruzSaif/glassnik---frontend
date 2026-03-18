@@ -8,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  StatusBar,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Colors, Typography, BorderRadius, Spacing } from '../../src/theme';
@@ -97,6 +98,3 @@ const styles = StyleSheet.create({
   changeAvatarText: { fontSize: Typography.body, color: Colors.primary, fontWeight: Typography.medium },
   form: { padding: Spacing.lg },
 });
-
-// Polyfill for StatusBar.currentHeight outside component
-const { StatusBar: RNStatusBar } = require('react-native');

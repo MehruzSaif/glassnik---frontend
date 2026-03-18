@@ -9,9 +9,9 @@ import {
   Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Colors, Typography, BorderRadius, Spacing } from '../../theme';
-import { Button, Input } from '../../components/ui';
-import { useAuthStore } from '../../store/authStore';
+import { Colors, Typography, BorderRadius, Spacing } from '../../src/theme';
+import { Button, Input } from '../../src/components/ui';
+import { useAuthStore } from '../../src/store/authStore';
 
 export default function RegisterScreen() {
   const router = useRouter();
