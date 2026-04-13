@@ -58,7 +58,8 @@
     "extra": {
       "router": {
         "origin": false
-      }
+      },
+      "backendUrl": "http://localhost:3000"
     }
   }
 }

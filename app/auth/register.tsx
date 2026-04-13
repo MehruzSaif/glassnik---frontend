@@ -46,7 +46,7 @@ export default function RegisterScreen() {
         username: username.trim() || undefined,
         displayName: displayName.trim() || undefined,
       });
-      router.replace('/(tabs)');
+      router.replace('/');
     } catch {
       // handled by store
     }

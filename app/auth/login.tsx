@@ -36,7 +36,7 @@ export default function LoginScreen() {
     if (!validate()) return;
     try {
       await login(email.trim().toLowerCase(), password);
-      router.replace('/(tabs)');
+      router.replace('/');
     } catch {
       // error handled by store
     }
@@ -129,7 +129,7 @@ export default function LoginScreen() {
         </View>
 
         {/* Skip for browsing */}
-        <TouchableOpacity style={styles.skipBtn} onPress={() => router.replace('/(tabs)')}>
+        <TouchableOpacity style={styles.skipBtn} onPress={() => router.replace('/')}>
           <Text style={styles.skipText}>Browse without account →</Text>
         </TouchableOpacity>
       </ScrollView>

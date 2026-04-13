@@ -161,7 +161,7 @@ export default function VideosScreen() {
         </View>
         <TouchableOpacity
           style={styles.uploadBtn}
-          onPress={() => router.push('/(tabs)/upload')}
+          onPress={() => router.push('/upload')}
         >
           <Text style={styles.uploadBtnText}>+ Upload</Text>
         </TouchableOpacity>
@@ -212,7 +212,7 @@ export default function VideosScreen() {
               </Text>
               <Button
                 title="Upload First Video"
-                onPress={() => router.push('/(tabs)/upload')}
+                onPress={() => router.push('/upload')}
                 style={{ marginTop: 20, minWidth: 200 }}
               />
             </View>

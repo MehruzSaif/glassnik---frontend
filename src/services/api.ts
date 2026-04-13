@@ -1,11 +1,17 @@
 import axios, { AxiosInstance, AxiosError } from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Constants from 'expo-constants';
 
 // ─── Config ──────────────────────────────────────────────────────────────────
-// Change this to your backend URL (local dev or production)
-export const API_BASE_URL = 'http://localhost:3000'; // Change to your IP for device testing
-// e.g. 'http://192.168.1.100:3000' for physical device
-// e.g. 'https://your-backend.com' for production
+const expoExtra = (Constants.expoConfig?.extra || Constants.manifest?.extra) as Record<string, any> | undefined;
+export const API_BASE_URL =
+  expoExtra?.backendUrl ||
+  'http://localhost:3000';
+
+// When running on a physical device, use your machine's LAN IP:
+// e.g. 'http://192.168.1.100:3000'
+// If you use Android emulator, you can also use 'http://10.0.2.2:3000'
+// For production, replace with the hosted backend URL.
 
 // ─── Token Storage Keys ───────────────────────────────────────────────────────
 const ACCESS_TOKEN_KEY = 'glassnik_access_token';
@@ -144,7 +150,7 @@ export const videoApi = {
     return res.data;
   },
 
-  createVideo: async (data: { title: string; description?: string }) => {
+  createVideo: async (data: { title: string; description?: string; place?: string; location?: string; category?: string }) => {
     const res = await api.post('/videos', data);
     return res.data;
   },

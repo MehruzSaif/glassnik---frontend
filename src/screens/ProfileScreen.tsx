@@ -145,7 +145,7 @@ export default function ProfileScreen() {
                 <Text style={styles.emptySub}>Start uploading your Eye-POV experiences</Text>
                 <Button
                   title="Upload Video"
-                  onPress={() => router.push('/(tabs)/upload')}
+                  onPress={() => router.push('/upload')}
                   size="sm"
                   style={{ marginTop: 16 }}
                 />

@@ -5,12 +5,12 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  Image,
   Alert,
   Platform,
   StatusBar,
   ActivityIndicator,
 } from 'react-native';
+import * as DocumentPicker from 'expo-document-picker';
 import { useRouter } from 'expo-router';
 import { Colors, Typography, BorderRadius, Spacing } from '../theme';
 import { Button, Input, CategoryChip } from '../components/ui';
@@ -41,29 +41,25 @@ export default function UploadScreen() {
   const isMobileCreator = isAuthenticated;
   // In production: capabilities.includes(CAPABILITY_CODES.MOBILE_CREATOR)
 
-  const handleSelectVideo = () => {
-    // Mock file selection (would use expo-document-picker or expo-image-picker in production)
-    Alert.alert(
-      'Select Video',
-      'Choose video source',
-      [
-        {
-          text: 'Camera Roll',
-          onPress: () => {
-            setSelectedFile({ name: 'my_video.mp4', size: 45000000, uri: 'mock://video' });
-            setStep('metadata');
-          },
-        },
-        {
-          text: 'Record Video',
-          onPress: () => {
-            setSelectedFile({ name: 'recorded_video.mp4', size: 20000000, uri: 'mock://recorded' });
-            setStep('metadata');
-          },
-        },
-        { text: 'Cancel', style: 'cancel' },
-      ]
-    );
+  const handleSelectVideo = async () => {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: 'video/*',
+        copyToCacheDirectory: true,
+      });
+
+      if (result.type === 'success') {
+        setSelectedFile({
+          name: result.name,
+          size: result.size,
+          uri: result.uri,
+          mimeType: result.mimeType || 'video/mp4',
+        });
+        setStep('metadata');
+      }
+    } catch (error) {
+      Alert.alert('Video selection failed', 'Please try again.');
+    }
   };
 
   const validate = (): boolean => {
@@ -79,23 +75,37 @@ export default function UploadScreen() {
   const handleUpload = async () => {
     if (!validate()) return;
 
+    if (!selectedFile) {
+      Alert.alert('No video selected', 'Please choose a video file before uploading.');
+      return;
+    }
+
     setIsUploading(true);
     setStep('processing');
 
     try {
-      // Create video entry
-      await videoApi.createVideo({
+      const videoRecord = await videoApi.createVideo({
         title,
-        description: `${place} · ${location} · ${description}`,
+        description: description ? `${place} · ${location} · ${description}` : `${place} · ${location}`,
+        place,
+        location,
+        category,
       });
 
-      // Simulate processing
-      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const formData = new FormData();
+      formData.append('videoId', String(videoRecord.id || videoRecord.videoId || ''));
+      formData.append('file', {
+        uri: selectedFile.uri,
+        name: selectedFile.name,
+        type: selectedFile.mimeType || 'video/mp4',
+      } as any);
+
+      await videoApi.uploadDirect(formData);
       setStep('done');
-    } catch (err) {
-      // Mock success for demo
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      setStep('done');
+    } catch (err: any) {
+      const message = err?.response?.data?.message || 'Upload failed. Please try again.';
+      Alert.alert('Upload Error', message);
+      setStep('metadata');
     } finally {
       setIsUploading(false);
     }
@@ -336,7 +346,7 @@ export default function UploadScreen() {
         <Text style={styles.doneCategory}>{category}</Text>
       </View>
       <Button title="Upload Another" onPress={handleReset} style={{ marginTop: 24, minWidth: 180 }} />
-      <Button title="Go to Discovery" onPress={() => router.push('/(tabs)/discovery')} variant="ghost" style={{ marginTop: 12, minWidth: 180 }} />
+      <Button title="Go to Discovery" onPress={() => router.push('/discovery')} variant="ghost" style={{ marginTop: 12, minWidth: 180 }} />
     </View>
   );
 }
